@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-serif);
+  --color-ivory: var(--ivory);
+  --color-champagne: var(--champagne);
+  --color-beige: var(--beige);
+  --color-charcoal: var(--charcoal);
+  --color-sage: var(--sage);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Aradhana brand tokens */
+  --ivory: #faf8f3;
+  --champagne: #c6a66b;
+  --beige: #ede5d9;
+  --charcoal: #292725;
+  --sage: #87947b;
+
+  --background: #faf8f3;
+  --foreground: #292725;
+  --card: #ffffff;
+  --card-foreground: #292725;
+  --popover: #ffffff;
+  --popover-foreground: #292725;
+  --primary: #c6a66b;
+  --primary-foreground: #ffffff;
+  --secondary: #ede5d9;
+  --secondary-foreground: #292725;
+  --muted: #ede5d9;
+  --muted-foreground: #5c574f;
+  --accent: #87947b;
+  --accent-foreground: #ffffff;
+  --destructive: #b42318;
+  --border: #e4d9c8;
+  --input: #e4d9c8;
+  --ring: #c6a66b;
+  --chart-1: #c6a66b;
+  --chart-2: #87947b;
+  --chart-3: #292725;
+  --chart-4: #ede5d9;
+  --chart-5: #a8894f;
+  --radius: 0.5rem;
+  --sidebar: #faf8f3;
+  --sidebar-foreground: #292725;
+  --sidebar-primary: #c6a66b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ede5d9;
+  --sidebar-accent-foreground: #292725;
+  --sidebar-border: #e4d9c8;
+  --sidebar-ring: #c6a66b;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif), ui-serif, Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-serif), ui-serif, Georgia, serif;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .bg-stationery {
+    background-color: var(--ivory);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgb(198 166 107 / 0.18), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgb(135 148 123 / 0.12), transparent),
+      linear-gradient(180deg, #faf8f3 0%, #f3eee6 100%);
+  }
+  .animate-fade-up {
+    animation: fade-up 0.7s ease-out both;
+  }
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out both;
+  }
+  .animate-soft-scale {
+    animation: soft-scale 0.9s ease-out both;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes soft-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
