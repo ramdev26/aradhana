@@ -26,9 +26,11 @@ export default async function DashboardPage({
           </h1>
           <p className="mt-3 max-w-xl text-charcoal/70">
             Your dashboard is ready. Connect Supabase (
-            <code className="text-champagne">NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
+            <code className="text-champagne">NEXT_PUBLIC_SUPABASE_URL</code> /{" "}
             <code className="text-champagne">NEXT_PUBLIC_SUPABASE_ANON_KEY</code>
-            ) to create real wedding projects and save progress.
+            , or Marketplace{" "}
+            <code className="text-champagne">NEXT_PUBLIC_STORAGE_*</code>{" "}
+            equivalents) to create real wedding projects and save progress.
           </p>
           <Link
             href="/explore"

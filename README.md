@@ -26,16 +26,31 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ### Supabase setup
 
-1. Create a Supabase project.
-2. Copy URL, anon key, and service role key into `.env.local`.
+1. Create a Supabase project **or** link Supabase via the Vercel Marketplace.
+2. Copy URL, anon key, and service role key into `.env.local` (see mapping below for Marketplace names).
 3. Run SQL migrations in `supabase/migrations/` (in order) via the Supabase SQL editor or CLI.
-4. (Optional) Promote an admin:
+4. In the Supabase dashboard → Authentication → URL configuration, set:
+   - **Site URL:** `https://aradhana-eta.vercel.app` (or your custom domain)
+   - **Redirect URLs:** `https://aradhana-eta.vercel.app/auth/callback` and `http://localhost:3000/auth/callback`
+5. (Optional) Promote an admin:
 
 ```sql
 update public.profiles set role = 'admin' where id = '<user-uuid>';
 ```
 
 Without Supabase credentials, the marketing site, demo invite preview, and UI shell still load — auth and DB-backed flows require configuration.
+
+### Vercel Marketplace env mapping
+
+When Supabase is linked through the Vercel Marketplace, variables use a `STORAGE_` prefix. The app accepts **either** standard names **or** Marketplace names (standard names win when both are set):
+
+| App expects | Marketplace fallback |
+|-------------|----------------------|
+| `NEXT_PUBLIC_SUPABASE_URL` | `NEXT_PUBLIC_STORAGE_SUPABASE_URL` or `STORAGE_SUPABASE_URL` |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `NEXT_PUBLIC_STORAGE_SUPABASE_ANON_KEY` or `STORAGE_SUPABASE_ANON_KEY` |
+| `SUPABASE_SERVICE_ROLE_KEY` | `STORAGE_SUPABASE_SERVICE_ROLE_KEY` |
+
+Also set **`NEXT_PUBLIC_APP_URL`** on Vercel to `https://aradhana-eta.vercel.app` (or your custom domain). If unset, the app falls back to `https://$VERCEL_URL` on Vercel, then `http://localhost:3000` locally.
 
 ## Scripts
 

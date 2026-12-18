@@ -138,7 +138,7 @@ create trigger weddings_updated_at
 before update on public.weddings
 for each row execute function public.set_updated_at();
 
--- Helper policies depend on these; create after profiles + weddings exist
+-- Auth helpers after profiles / weddings (SQL functions validate relations at CREATE time)
 create or replace function public.is_admin()
 returns boolean
 language sql

@@ -8,7 +8,7 @@ export function createAdminClient() {
 
   if (!isConfigured || !serviceRoleKey) {
     throw new Error(
-      "Supabase service role is not configured. Set SUPABASE_SERVICE_ROLE_KEY (server only).",
+      "Supabase service role is not configured. Set SUPABASE_SERVICE_ROLE_KEY or Marketplace STORAGE_SUPABASE_SERVICE_ROLE_KEY (server only).",
     );
   }
 
