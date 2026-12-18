@@ -16,45 +16,6 @@ begin
 end;
 $$;
 
-create or replace function public.is_admin()
-returns boolean
-language sql
-stable
-security definer
-set search_path = public
-as $$
-  select exists (
-    select 1 from public.profiles p
-    where p.id = auth.uid() and p.role = 'admin'
-  );
-$$;
-
-create or replace function public.is_wedding_owner(wedding uuid)
-returns boolean
-language sql
-stable
-security definer
-set search_path = public
-as $$
-  select exists (
-    select 1 from public.weddings w
-    where w.id = wedding and w.owner_id = auth.uid()
-  );
-$$;
-
-create or replace function public.is_wedding_published(wedding uuid)
-returns boolean
-language sql
-stable
-security definer
-set search_path = public
-as $$
-  select exists (
-    select 1 from public.weddings w
-    where w.id = wedding and w.status = 'published'
-  );
-$$;
-
 -- ---------------------------------------------------------------------------
 -- Profiles
 -- ---------------------------------------------------------------------------
@@ -176,6 +137,46 @@ create index weddings_wedding_date_idx on public.weddings (wedding_date);
 create trigger weddings_updated_at
 before update on public.weddings
 for each row execute function public.set_updated_at();
+
+-- Helper policies depend on these; create after profiles + weddings exist
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.profiles p
+    where p.id = auth.uid() and p.role = 'admin'
+  );
+$$;
+
+create or replace function public.is_wedding_owner(wedding uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.weddings w
+    where w.id = wedding and w.owner_id = auth.uid()
+  );
+$$;
+
+create or replace function public.is_wedding_published(wedding uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.weddings w
+    where w.id = wedding and w.status = 'published'
+  );
+$$;
 
 create table public.wedding_events (
   id uuid primary key default gen_random_uuid(),
